@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroPath AI | Adaptive AI Roadmap Tracker</title>
+  <meta name="description" content="An intelligent adaptive learning platform that generates tailored skill roadmaps, assesses knowledge gaps, and dynamically shifts your curriculum in real-time.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+  <!-- Glowing Background Overlays -->
+  <div class="radial-bg-glow glow-primary"></div>
+  <div class="radial-bg-glow glow-secondary"></div>
+  <div class="grid-background-overlay"></div>
+
+  <!-- Primary Application Wrapper -->
+  <div id="app-container" class="app-layout">
+    
+    <!-- Top Header Bar -->
+    <header class="app-header">
+      <div class="header-logo" id="header-logo-trigger">
+        <i class="fa-solid fa-brain logo-icon-glow"></i>
+        <h1>NeuroPath <span class="gradient-text-alt">AI</span></h1>
+      </div>
+      <nav class="header-actions">
+        <button id="btn-show-settings" class="icon-btn-text" aria-label="Open AI Settings">
+          <i class="fa-solid fa-gear"></i>
+          <span>AI Engine</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Area: Views are dynamically toggled -->
+    <main class="main-content-window">
+
+      <!-- VIEW 1: LANDING PAGE -->
+      <section id="view-landing" class="view-section active">
+        <div class="hero-container">
+          <div class="badge-container">
+            <span class="animated-pill-badge"><i class="fa-solid fa-sparkles"></i> Adaptive Learning Engine v1.2</span>
+          </div>
+          <h2 class="hero-title">Forge Your Path. <br>Master Any Skill with <span class="gradient-text">Adaptive AI</span>.</h2>
+          <p class="hero-subtitle">Input any target career, framework, or technology. Our system generates a tailored curriculum, assesses your knowledge limits, and adapts the roadmap in real-time to fix your weak areas.</p>
+          
+          <!-- Interactive Custom Roadmap Prompt Input -->
+          <div class="prompt-input-wrapper">
+            <i class="fa-solid fa-terminal prompt-terminal-icon"></i>
+            <input type="text" id="input-custom-roadmap" placeholder="e.g. Rust Systems Developer, Web3 Smart Contract Auditor..." aria-label="Enter skill to learn">
+            <button id="btn-generate-roadmap" class="premium-btn">
+              <span>Generate Path</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <!-- Quickstart Preset Tracks -->
+          <div class="quickstart-container">
+            <h3>Or launch a curated adaptive baseline:</h3>
+            <div class="track-cards-grid">
+              <button class="track-card-btn" id="track-btn-frontend" data-track="frontend-dev">
+                <div class="track-card-header">
+                  <i class="fa-brands fa-html5 track-icon text-cyan"></i>
+                  <span class="difficulty-tag easy">Beginner</span>
+                </div>
+                <h4>Frontend Web Developer</h4>
+                <p>HTML/CSS semantics, layout grids, vanilla JS asynchronous events, and state frameworks.</p>
+                <div class="track-card-meta">
+                  <span><i class="fa-solid fa-clock"></i> 12 Weeks</span>
+                  <span><i class="fa-solid fa-book-open"></i> 5 Milestones</span>
+                </div>
+              </button>
+
+              <button class="track-card-btn" id="track-btn-python" data-track="python-ml">
+                <div class="track-card-header">
+                  <i class="fa-brands fa-python track-icon text-purple"></i>
+                  <span class="difficulty-tag medium">Intermediate</span>
+                </div>
+                <h4>Python & Machine Learning</h4>
+                <p>Core structures, array manipulation with NumPy, math modeling, and model training arrays.</p>
+                <div class="track-card-meta">
+                  <span><i class="fa-solid fa-clock"></i> 16 Weeks</span>
+                  <span><i class="fa-solid fa-chart-line"></i> 5 Milestones</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: ROADMAP VISUALIZER PAGE -->
+      <section id="view-roadmap" class="view-section">
+        <div class="split-view-layout">
+          
+          <!-- Left Panel: Interactive Visual Node Graph -->
+          <div class="graph-viewer-pane">
+            <div class="pane-header">
+              <button id="btn-back-to-landing" class="back-link-btn">
+                <i class="fa-solid fa-arrow-left"></i> Back to Main
+              </button>
+              <div class="active-engine-badge">
+                <i class="fa-solid fa-circle-nodes"></i>
+                <span id="active-engine-text">Simulated Mode</span>
+              </div>
+            </div>
+            
+            <div class="roadmap-tree-wrapper" id="roadmap-tree-viewport">
+              <!-- Dynamically rendered SVGs and Nodes go here -->
+              <svg id="roadmap-svg-connections" class="connections-canvas"></svg>
+              <div id="roadmap-nodes-container" class="nodes-canvas"></div>
+            </div>
+          </div>
+
+          <!-- Right Panel: Topic Sidebar Details & Actions -->
+          <aside class="sidebar-info-pane">
+            <div class="sidebar-header">
+              <h3 id="sidebar-roadmap-title">Frontend Developer</h3>
+              <p id="sidebar-roadmap-desc">Interactive curriculum roadmap path.</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="roadmap-progress-indicator" style="width: 0%"></div>
+              </div>
+              <span id="roadmap-progress-percentage" class="progress-pct-label">Progress: 0%</span>
+            </div>
+
+            <!-- Details card containing active selected node -->
+            <div class="selected-node-details" id="node-details-card">
+              <div class="card-empty-state" id="details-empty-state">
+                <i class="fa-solid fa-arrow-pointer empty-state-icon"></i>
+                <p>Select a node on the roadmap tree to view study materials and test modules.</p>
+              </div>
+
+              <div class="node-details-content hide" id="details-active-state">
+                <div class="node-metadata">
+                  <span class="node-badge" id="details-node-badge">Milestone 1</span>
+                  <span class="node-status-tag" id="details-node-status">Locked</span>
+                </div>
+                <h4 id="details-node-title">HTML Semantics & Metadata</h4>
+                <p id="details-node-desc">Focuses on semantic outlines, tag elements, search engine indexing patterns, and screen reader configurations.</p>
+                
+                <!-- Subtopic List with completion marks -->
+                <div class="subtopics-checklist">
+                  <h5>Syllabus Subtopics:</h5>
+                  <ul id="details-subtopics-list">
+                    <!-- Dynamic check items -->
+                  </ul>
+                </div>
+
+                <div class="node-action-buttons">
+                  <button id="btn-start-learning" class="action-btn primary-action">
+                    <i class="fa-solid fa-book-open"></i> Start Learning Course
+                  </button>
+                  <button id="btn-start-assessment" class="action-btn secondary-action" disabled>
+                    <i class="fa-solid fa-clipboard-question"></i> Take Assessment Test
+                  </button>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- VIEW 3: COURSE STUDY VIEWER -->
+      <section id="view-study" class="view-section">
+        <div class="study-container">
+          <div class="study-header">
+            <button id="btn-back-to-roadmap" class="back-link-btn">
+              <i class="fa-solid fa-arrow-left"></i> Exit Study View
+            </button>
+            <h2 id="study-topic-title">HTML Semantic Layouts</h2>
+          </div>
+          
+          <!-- Scrollable Lesson Body -->
+          <article class="study-article-body" id="study-article-content">
+            <!-- Dynamic course contents rendered from markdown/HTML in JS -->
+          </article>
+
+          <footer class="study-footer-actions">
+            <div class="study-notice">
+              <i class="fa-solid fa-circle-info"></i>
+              <span>Ensure you read the topics carefully. The AI will evaluate your answers to target knowledge gaps!</span>
+            </div>
+            <button id="btn-trigger-quiz" class="premium-btn">
+              <span>Ready for Test</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- VIEW 4: ASSESSMENT / QUIZ MODE -->
+      <section id="view-quiz" class="view-section">
+        <div class="quiz-modal-container">
+          <div class="quiz-header">
+            <div class="quiz-meta-info">
+              <span class="quiz-topic-label" id="quiz-topic-name">Topic Assessment</span>
+              <span class="quiz-counter" id="quiz-question-counter">Question 1 of 5</span>
+            </div>
+            <div class="quiz-timer" id="quiz-timer-display">
+              <i class="fa-regular fa-clock"></i> <span id="timer-sec">00</span>s
+            </div>
+          </div>
+
+          <!-- Active Question Card -->
+          <div class="quiz-question-card" id="active-quiz-card">
+            <h3 id="quiz-question-text">Which of the following describes the difference between semantic elements and div tags?</h3>
+            <div class="quiz-options-list" id="quiz-options-container">
+              <!-- Radio option items -->
+            </div>
+          </div>
+
+          <footer class="quiz-footer-nav">
+            <button id="btn-submit-answer" class="premium-btn" disabled>
+              <span>Submit Answer</span>
+              <i class="fa-solid fa-check"></i>
+            </button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- VIEW 5: TEST RESULTS VIEW -->
+      <section id="view-results" class="view-section">
+        <div class="results-layout-container">
+          <div class="results-summary-card">
+            <div class="results-score-circle" id="results-score-dial">
+              <span id="results-score-text">80%</span>
+              <span class="score-subtext">Correct</span>
+            </div>
+            <h2 id="results-headline">Assessment Completed</h2>
+            <p id="results-summary-statement">You showed high proficiency, but our AI detected knowledge gaps in a few subtopics.</p>
+          </div>
+
+          <!-- Detailed subtopic mastery checklist -->
+          <div class="results-analysis-section">
+            <h3>Knowledge Breakdown</h3>
+            <div class="subtopic-performance-list" id="results-performance-container">
+              <!-- Mastered vs Failed Subtopics -->
+            </div>
+
+            <div class="gap-remedy-preview hide" id="results-remedy-card">
+              <div class="remedy-alert-header">
+                <i class="fa-solid fa-triangle-exclamation pulse-warn"></i>
+                <h4>AI Adaptive Roadmap Adjustment Triggered</h4>
+              </div>
+              <p>Your roadmap is being modified. The AI is inserting a <strong>Targeted Revision Milestone</strong> to reinforce the subtopics you missed before you can unlock further topics.</p>
+            </div>
+
+            <button id="btn-results-continue" class="premium-btn">
+              <span>View Updated Roadmap</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FLOATING POPUP: INTERACTIVE AI FEEDBACK TERMINAL -->
+    <div id="ai-terminal-drawer" class="ai-terminal-drawer-overlay hide">
+      <div class="terminal-box">
+        <div class="terminal-bar">
+          <div class="terminal-circles">
+            <span class="circle red"></span>
+            <span class="circle yellow"></span>
+            <span class="circle green"></span>
+          </div>
+          <span class="terminal-title">NeuroPath AI Neural Engine</span>
+        </div>
+        <div class="terminal-body" id="terminal-body-console">
+          <p class="console-line primary-line">> Initializing AI Knowledge Analysis Network...</p>
+          <div id="terminal-output-lines">
+            <!-- Typist lines appended via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: SETTINGS ENGINE TOGGLE -->
+    <div id="modal-settings" class="modal-overlay hide" aria-hidden="true" role="dialog">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3><i class="fa-solid fa-gears"></i> AI Neural Engine Settings</h3>
+          <button id="btn-close-settings" class="close-icon-btn" aria-label="Close settings"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+          <p class="settings-helper-text">Select how you want to generate paths. The **Simulated Mode** is instant, robust, and works offline. The **Gemini Live API Mode** requires an API key and connects dynamically to make actual AI calls.</p>
+          
+          <div class="settings-radio-group">
+            <label class="settings-radio-label">
+              <input type="radio" name="ai-engine-mode" value="simulated" checked id="settings-radio-simulated">
+              <div class="radio-card-content">
+                <span class="radio-title"><i class="fa-solid fa-bolt"></i> Simulated AI Engine</span>
+                <span class="radio-desc">Instant, comprehensive path presets and quiz evaluations. Works out of the box.</span>
+              </div>
+            </label>
+
+            <label class="settings-radio-label">
+              <input type="radio" name="ai-engine-mode" value="gemini" id="settings-radio-gemini">
+              <div class="radio-card-content">
+                <span class="radio-title"><i class="fa-solid fa-satellite-dish"></i> Live Gemini API Engine</span>
+                <span class="radio-desc">Sends dynamic structures to Google Gemini API (gemini-2.5-flash) for any prompt topic.</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- API Input field -->
+          <div class="form-input-group hide" id="api-key-input-container">
+            <label for="input-api-key">Gemini API Key:</label>
+            <div class="api-input-wrapper">
+              <input type="password" id="input-api-key" placeholder="AIzaSy..." aria-label="API Key input">
+              <button type="button" id="btn-toggle-key-visibility" class="view-key-btn" aria-label="Show Key"><i class="fa-solid fa-eye"></i></button>
+            </div>
+            <small class="api-help-note">Your key is stored strictly client-side inside your browser's <code>localStorage</code> and is only used to query the Gemini API directly from this client.</small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-save-settings" class="premium-btn">Save Settings & Reload</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

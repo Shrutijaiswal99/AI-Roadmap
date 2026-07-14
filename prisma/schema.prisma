@@ -1,0 +1,96 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id              String          @id @default(uuid())
+  email           String          @unique
+  name            String
+  passwordHash    String
+  role            String          @default("STUDENT") // Enforces "STUDENT" | "TEACHER"
+  githubProfile   String?
+  linkedinProfile String?
+  createdAt       DateTime        @default(now())
+  roadmaps        Roadmap[]
+  answers         StudentAnswer[]
+}
+
+model Roadmap {
+  id          String    @id @default(uuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  difficulty  String
+  duration    String
+  createdAt   DateTime  @default(now())
+  topics      Topic[]
+}
+
+model Topic {
+  id          String            @id @default(uuid())
+  roadmapId   String
+  roadmap     Roadmap           @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  orderIndex  Int
+  content     String            // Markdown study content
+  status      String            @default("LOCKED") // "LOCKED" | "UNLOCKED" | "COMPLETED" | "REVISION"
+  subtopics   Subtopic[]
+  quizzes     Quiz[]
+  remediations RemediationNode[]
+}
+
+model Subtopic {
+  id      String @id @default(uuid())
+  topicId String
+  topic   Topic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  name    String
+}
+
+model Quiz {
+  id        String     @id @default(uuid())
+  topicId   String
+  topic     Topic      @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  questions Question[]
+  createdAt DateTime   @default(now())
+}
+
+model Question {
+  id           String          @id @default(uuid())
+  quizId       String
+  quiz         Quiz            @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  questionText String
+  options      String          // JSON array of options
+  correctIndex Int
+  subtopic     String
+  explanation  String
+  answers      StudentAnswer[]
+}
+
+model StudentAnswer {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  questionId   String
+  question     Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  chosenIndex  Int
+  isCorrect    Boolean
+  answeredAt   DateTime @default(now())
+}
+
+model RemediationNode {
+  id             String     @id @default(uuid())
+  topicId        String
+  topic          Topic      @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  title          String
+  description    String
+  content        String     // Markdown study content targeting the gap
+  isCompleted    Boolean    @default(false)
+  createdAt      DateTime   @default(now())
+}
