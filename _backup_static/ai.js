@@ -60,16 +60,16 @@ const AIService = {
           title: `Foundations of ${formattedTitle}`,
           description: `Grasp the essential building blocks, tools, and environments of ${formattedTitle}.`,
           subtopics: ["Core Architecture", "Environment Configuration", "Syntax & Standards"],
-          content: `### Foundations of ${formattedTitle}
-Welcome to your adaptive guide. To succeed in **${formattedTitle}**, you must first lock down the operational core.
+          content: `Foundations of ${formattedTitle}
+Welcome to your adaptive guide. To succeed in ${formattedTitle}, you must first lock down the operational core.
 
-#### 1. Core Architecture
+ 1. Core Architecture
 Understanding how execution channels coordinate and compile commands allows you to troubleshoot configuration conflicts. Focus on the engine boundaries and compile flows.
 
-#### 2. Environment Configuration
+ 2. Environment Configuration
 Setting up local workspaces, variables paths, and dependency packages correctly prevents initialization failures. Always employ compartmentalized project dependencies (e.g. virtualenvs or container instances).
 
-#### 3. Syntax & Standards
+ 3. Syntax & Standards
 Consistently write code matching style guidelines. Adopt structural layouts that enhance maintainability and reduce refactoring friction.`,
           questions: [
             {
@@ -118,16 +118,16 @@ Consistently write code matching style guidelines. Adopt structural layouts that
           title: `Advanced ${formattedTitle} Practices`,
           description: "Explore optimization boundaries, error logging, and scaling models.",
           subtopics: ["Performance Optimization", "Exception Handling", "Integration Pipelines"],
-          content: `### Advanced ${formattedTitle} Applications
+          content: `Advanced ${formattedTitle} Applications
 Once core pathways compile, you must study how to optimize speed and handle boundary exceptions.
 
-#### 1. Performance Optimization
+ 1. Performance Optimization
 Identify operational limits. Streamline asset loaders, remove dead variables, and cache heavy computation nodes.
 
-#### 2. Exception Handling
+ 2. Exception Handling
 Implement robust code loops using explicit guard blocks. Log failures using detailed trackers rather than discarding stack details.
 
-#### 3. Integration Pipelines
+ 3. Integration Pipelines
 Automate testing blocks and compile checks inside CI/CD chains to ensure standard builds run correctly before deployment.`,
           questions: [
             {
@@ -186,26 +186,26 @@ Automate testing blocks and compile checks inside CI/CD chains to ensure standar
 
     const subtopicsText = failedSubtopics.join(', ');
     return {
-      statement: `AI analysis completed. We detected gaps in your understanding of: **${subtopicsText}**. Let's review these concepts.`,
+      statement: `AI analysis completed. We detected gaps in your understanding of: ${subtopicsText}. Let's review these concepts.`,
       revisionContent: {
         title: `Reinforcement: ${topic}`,
-        content: `### Targeted Revision: ${topic}
+        content: `Targeted Revision: ${topic}
 Our evaluation indicates you encountered difficulty with: ${subtopicsText}. Let's address these weak zones.
 
 ${failedSubtopics.map(sub => {
   if (sub === 'Box Model') {
-    return `#### Deep Dive: Box Model
-Remember, under \`box-sizing: border-box\`, the dimensions of borders and padding are calculated **inside** the specified width and height. If you specify \`width: 200px\`, the visual element is always exactly 200px wide, and the inner content area shrinks to accommodate borders and padding.`;
+    return `Deep Dive: Box Model
+Remember, under \`box-sizing: border-box\`, the dimensions of borders and padding are calculated inside the specified width and height. If you specify \`width: 200px\`, the visual element is always exactly 200px wide, and the inner content area shrinks to accommodate borders and padding.`;
   }
   if (sub === 'Flexbox Axis') {
-    return `#### Deep Dive: Flexbox Main vs Cross Axis
+    return `Deep Dive: Flexbox Main vs Cross Axis
 The main axis is determined by \`flex-direction\`.
 - If \`flex-direction: row\` (default): Main axis is Horizontal; Cross axis is Vertical.
 - If \`flex-direction: column\`: Main axis is Vertical; Cross axis is Horizontal.
 Align items along the main axis using \`justify-content\`. Align items along the cross axis using \`align-items\`.`;
   }
   if (sub === 'Accessibility (ARIA)') {
-    return `#### Deep Dive: Accessible Input-Label Associations
+    return `Deep Dive: Accessible Input-Label Associations
 Screen readers rely on explicit links to read out forms. Always pair standard inputs with HTML labels:
 \`\`\`html
 <label for="username">Username:</label>
@@ -214,7 +214,7 @@ Screen readers rely on explicit links to read out forms. Always pair standard in
 Simply wrapping them inside a div is not enough for screen readers.`;
   }
   // Generic fallback explanation generator
-  return `#### Concept Focus: ${sub}
+  return `Concept Focus: ${sub}
 Ensure you carefully review the core requirements of this subtopic. Check definitions, verify execution steps, and look at syntax guidelines. Let's make sure you isolate variables correctly and write test scenarios to verify this logic works.`;
 }).join('\n\n')}`,
         // Fabricate a targeted retry quiz focusing strictly on the failed subtopics

@@ -59,15 +59,15 @@ async function main() {
           orderIndex: 0,
           status: 'UNLOCKED', // First topic is unlocked by default
           subtopics: ['Semantic Elements', 'Accessibility (ARIA)', 'Forms & Validation', 'Metadata & SEO', 'Document Outline'],
-          content: `### HTML & Semantic Web Structures
+          content: `HTML & Semantic Web Structures
 Semantic HTML elements clearly describe their meaning in a human- and machine-readable way. Instead of relying heavily on generic divs (\`<div>\`) and spans (\`<span>\`), semantic tags communicate the structure and purpose of content.
 
-#### Why Semantic Markup Matters
-1. **Accessibility (a11y)**: Screen readers use semantic outlines to navigate pages. Tags like \`<nav>\`, \`<main>\`, and \`<article>\` act as landmarks.
-2. **SEO**: Search engine crawlers parse your document structure. Clear header tags (\`<h1>\` through \`<h6>\`) help crawlers index content correctly.
-3. **Maintainability**: Clear, structured code is easier to read and maintain for teams.
+Why Semantic Markup Matters
+1. Accessibility (a11y): Screen readers use semantic outlines to navigate pages. Tags like \`<nav>\`, \`<main>\`, and \`<article>\` act as landmarks.
+2. SEO: Search engine crawlers parse your document structure. Clear header tags (\`<h1>\` through \`<h6>\`) help crawlers index content correctly.
+3. Maintainability: Clear, structured code is easier to read and maintain for teams.
 
-#### Key Semantic Landmarks
+Key Semantic Landmarks
 - \`<header>\`: Container for introductory content or navigational links.
 - \`<nav>\`: Set of navigation links.
 - \`<main>\`: The dominant content of the \`<body>\`. Should only appear once per document.
@@ -76,10 +76,10 @@ Semantic HTML elements clearly describe their meaning in a human- and machine-re
 - \`<aside>\`: Content indirectly related to the main content (e.g., sidebars, callouts).
 - \`<footer>\`: Footer for its nearest ancestor.
 
-#### Accessible Forms and Validation
+Accessible Forms and Validation
 Using semantic forms ensures users can enter details cleanly. Always link tags using \`<label for="inputId">\` to input elements with \`id="inputId"\`. Use HTML5 validators like \`required\`, \`minlength\`, and \`pattern\` to restrict data entries natively.
 
-#### ARIA (Accessible Rich Internet Applications)
+ARIA (Accessible Rich Internet Applications)
 When standard HTML elements are insufficient, use ARIA attributes like \`aria-label\`, \`aria-live="polite"\` (for dynamic contents), and roles (\`role="dialog"\`) to bridge accessibility gaps.`,
           questions: [
             {
@@ -145,31 +145,31 @@ When standard HTML elements are insufficient, use ARIA attributes like \`aria-la
           orderIndex: 1,
           status: 'LOCKED',
           subtopics: ['Box Model', 'Flexbox Axis', 'Grid Areas', 'Selectors & Cascade', 'Media Queries'],
-          content: `### Modern CSS layouts & The Box Model
+          content: `Modern CSS layouts & The Box Model
 Before designing pages, you must grasp how the CSS layout flow works, how the browser calculates element boundaries, and how Flexbox and Grid models manage coordinate space.
 
-#### The CSS Box Model
+The CSS Box Model
 Every element in HTML is modeled as a rectangular box. It comprises:
-1. **Content**: The text or image itself.
-2. **Padding**: Transparent spacing around content (inside borders).
-3. **Border**: The bounding outline around the padding.
-4. **Margin**: Transparent spacing outside borders, separating boxes.
+1. Content: The text or image itself.
+2. Padding: Transparent spacing around content (inside borders).
+3. Border: The bounding outline around the padding.
+4. Margin: Transparent spacing outside borders, separating boxes.
 
 Set \`box-sizing: border-box;\` on all elements to ensure padding and borders do not expand the overall width/height values.
 
-#### Flexbox: One-Dimensional Layouts
+Flexbox: One-Dimensional Layouts
 Flexbox is designed for laying items out along a single dimension—either a row (horizontal) or column (vertical).
-- **Flex Container**: Declared with \`display: flex;\`.
-- **Main Axis**: Directed by \`flex-direction\` (defaults to \`row\`). Items are aligned along this axis using \`justify-content\`.
-- **Cross Axis**: Orthogonal to the main axis. Items are aligned along this axis using \`align-items\`.
+- Flex Container: Declared with \`display: flex;\`.
+- Main Axis: Directed by \`flex-direction\` (defaults to \`row\`). Items are aligned along this axis using \`justify-content\`.
+- Cross Axis: Orthogonal to the main axis. Items are aligned along this axis using \`align-items\`.
 
-#### CSS Grid: Two-Dimensional Layouts
+CSS Grid: Two-Dimensional Layouts
 CSS Grid is designed to organize space along columns and rows simultaneously.
-- **Declaration**: \`display: grid;\`.
-- **Tracks**: Define layouts using \`grid-template-columns\` and \`grid-template-rows\` (often employing fractional units: \`1fr\`).
-- **Areas**: Map layout zones visually using \`grid-template-areas\` and placing items with \`grid-area\`.
+- Declaration: \`display: grid;\`.
+- Tracks: Define layouts using \`grid-template-columns\` and \`grid-template-rows\` (often employing fractional units: \`1fr\`).
+- Areas: Map layout zones visually using \`grid-template-areas\` and placing items with \`grid-area\`.
 
-#### Responsive Breakpoints
+Responsive Breakpoints
 Employ \`@media\` rules to adapt dimensions fluidly. Design mobile-first (using min-width rules) to minimize CSS override complexities.`,
           questions: [
             {
@@ -233,18 +233,18 @@ Employ \`@media\` rules to adapt dimensions fluidly. Design mobile-first (using 
           orderIndex: 0,
           status: 'UNLOCKED',
           subtopics: ['Lists & Tuples', 'Dictionaries & Sets', 'List Comprehensions', 'Generators & Yield', 'Memory management'],
-          content: `### Python Data Structures
+          content: `Python Data Structures
 Python offers a rich set of built-in data collections. Choosing the correct structure increases algorithmic efficiency and readability.
 
-#### Lists vs. Tuples
-- **Lists** (\`[]\`): Mutable ordered sequences. Good for dynamic arrays.
-- **Tuples** (\`()\`): Immutable ordered sequences. Hashable and memory-efficient.
+Lists vs. Tuples
+- Lists (\`[]\`): Mutable ordered sequences. Good for dynamic arrays.
+- Tuples (\`()\`): Immutable ordered sequences. Hashable and memory-efficient.
 
-#### Dictionaries & Sets
-- **Dictionaries** (\`{}\` with key-value): Hash maps matching keys to values. Lookup complexity is O(1).
-- **Sets** (\`{}\` value only): Unordered collections of unique elements. O(1) membership checks.
+Dictionaries & Sets
+- Dictionaries (\`{}\` with key-value): Hash maps matching keys to values. Lookup complexity is O(1).
+- Sets (\`{}\` value only): Unordered collections of unique elements. O(1) membership checks.
 
-#### List Comprehensions & Generators
+List Comprehensions & Generators
 List comprehensions provide a concise way to create lists. Generators use \`yield\` to produce values lazily, saving significant memory.`,
           questions: [
             {

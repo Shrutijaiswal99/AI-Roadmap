@@ -19,7 +19,7 @@ const PRESETS: Record<string, any> = {
         description: 'Learn how to structure content correctly, optimize for search engines (SEO), and ensure accessibility.',
         orderIndex: 0,
         subtopics: ['Semantic Elements', 'Accessibility (ARIA)', 'Forms & Validation', 'Metadata & SEO'],
-        content: `### HTML & Semantic Web Structures\nSemantic HTML elements clearly describe their meaning in a human- and machine-readable way. Instead of relying heavily on generic divs, semantic tags communicate the structure and purpose of content.`,
+        content: `HTML & Semantic Web Structures\nSemantic HTML elements clearly describe their meaning in a human- and machine-readable way. Instead of relying heavily on generic divs, semantic tags communicate the structure and purpose of content.`,
         questions: [
           {
             questionText: 'Which HTML5 tag is most appropriate for a self-contained blog post or news card?',
@@ -71,7 +71,7 @@ Return the response strictly as a JSON object matching this schema:
       "description": "Short description of this topic milestone",
       "orderIndex": 0,
       "subtopics": ["Subtopic A", "Subtopic B", "Subtopic C"],
-      "content": "A detailed study guide in markdown format (at least 3-4 paragraphs, well structured with subheadings, explaining key concepts of these subtopics)",
+      "content": "A detailed study guide in plain text (at least 3-4 paragraphs, well structured with clear section labels, explaining key concepts of these subtopics). Do not use markdown symbols like #, ##, or ** for formatting - use plain text headings and paragraphs only.",
       "questions": [
         {
           "questionText": "A challenging multiple choice question testing these subtopics",
@@ -85,7 +85,7 @@ Return the response strictly as a JSON object matching this schema:
   ]
 }
 
-Generate exactly 3 sequential topics, each with exactly 3 multiple choice questions testing different subtopics. The content should be comprehensive. Make sure your JSON output is valid and does not contain markdown backticks wrappers like \`\`\`json.`;
+Generate exactly 3 sequential topics, each with exactly 3 multiple choice questions testing different subtopics. The content should be comprehensive. Do not use markdown formatting symbols such as #, ##, ###, or ** anywhere in the output - write in plain text only. Make sure your JSON output is valid and does not contain markdown backticks wrappers like \`\`\`json.`;
 
       const result = await model.generateContent({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
@@ -123,9 +123,9 @@ Return the response strictly as a JSON object matching this schema:
 {
   "title": "Remedial Path: Topic Name Remediation",
   "description": "Brief summary of what this remedial branch focuses on",
-  "content": "A highly targeted, encouraging lesson in markdown format explaining the concepts in detail, addressing common misconceptions about the failed subtopics: ${subtopicsText}."
+  "content": "A highly targeted, encouraging lesson in plain text explaining the concepts in detail, addressing common misconceptions about the failed subtopics: ${subtopicsText}. Do not use markdown symbols like #, ##, or ** for formatting - use plain text headings and paragraphs only."
 }
-Do not use markdown backticks wrappers around the JSON output.`;
+Do not use markdown backticks wrappers around the JSON output, and do not use markdown formatting symbols such as #, ##, or ** anywhere in the content field.`;
 
       const result = await model.generateContent({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
@@ -160,7 +160,7 @@ function runSimulatedRoadmap(topicQuery: string) {
         description: `Grasp the essential building blocks, workspace settings, and conventions of ${title}.`,
         orderIndex: 0,
         subtopics: ['Core Architecture', 'Environment Setup', 'Syntax Rules'],
-        content: `### Foundations of ${title}\n\nTo master **${title}**, you must build an unshakeable operational foundation.\n\n#### 1. Core Architecture\nUnderstanding how systems execute and allocate memory is crucial for scale. Pay close attention to compiler bounds and concurrency layers.\n\n#### 2. Environment Setup\nIsolating dependencies via virtualization or container configurations ensures builds are deterministic and reproducible. Avoid global namespace pollution.\n\n#### 3. Syntax Rules\nAdhering to community-standard styles reduces technical debt. Write clean, readable code and configure standard linter suites.`,
+        content: `Foundations of ${title}\n\nTo master ${title}, you must build an unshakeable operational foundation.\n\n1. Core Architecture\nUnderstanding how systems execute and allocate memory is crucial for scale. Pay close attention to compiler bounds and concurrency layers.\n\n2. Environment Setup\nIsolating dependencies via virtualization or container configurations ensures builds are deterministic and reproducible. Avoid global namespace pollution.\n\n3. Syntax Rules\nAdhering to community-standard styles reduces technical debt. Write clean, readable code and configure standard linter suites.`,
         questions: [
           {
             questionText: `Which pattern is a best practice when configuring a modern ${title} project workspace?`,
@@ -205,7 +205,7 @@ function runSimulatedRoadmap(topicQuery: string) {
         description: 'Explore decoupled designs, state management, and optimized execution pipelines.',
         orderIndex: 1,
         subtopics: ['Design Patterns', 'Concurrency Control', 'Memory Optimizations'],
-        content: `### Advanced ${title} Architectures\n\nTransitioning from basic implementations to production-grade applications requires mastering professional design patterns.\n\n#### 1. Design Patterns\nDecoupling components using factories or microservices prevents system rigidity. Keep interfaces slim and cohesive.\n\n#### 2. Concurrency Control\nManaging shared resource access safely prevents deadlocks and data races. Use non-blocking abstractions like queues or semaphores.\n\n#### 3. Memory Optimizations\nProfile systems to eliminate leaks. Use object pools, reuse buffers, and release objects once out of scope.`,
+        content: `Advanced ${title} Architectures\n\nTransitioning from basic implementations to production-grade applications requires mastering professional design patterns.\n\n1. Design Patterns\nDecoupling components using factories or microservices prevents system rigidity. Keep interfaces slim and cohesive.\n\n2. Concurrency Control\nManaging shared resource access safely prevents deadlocks and data races. Use non-blocking abstractions like queues or semaphores.\n\n3. Memory Optimizations\nProfile systems to eliminate leaks. Use object pools, reuse buffers, and release objects once out of scope.`,
         questions: [
           {
             questionText: 'What is a common symptom of a memory leak in a long-running service?',
@@ -250,7 +250,7 @@ function runSimulatedRoadmap(topicQuery: string) {
         description: 'Scale systems using caching, load-balancing, and secure network gateways.',
         orderIndex: 2,
         subtopics: ['Load Balancing', 'Caching Strategies', 'Security Hardening'],
-        content: `### Production-Scale ${title}\n\nScaling systems globally requires hardening network ports and setting up responsive gateways.\n\n#### 1. Load Balancing\nDistributing requests evenly prevents single points of overload. Deploy reverse proxies to route queries based on capacity.\n\n#### 2. Caching Strategies\nReduce database hits by caching static configurations in memory. Define strict Time-To-Live (TTL) bounds to avoid stale state.\n\n#### 3. Security Hardening\nAlways encrypt communication tunnels (TLS). Sanitize inputs to prevent injection queries, and enforce rate limits to protect endpoints.`,
+        content: `Production-Scale ${title}\n\nScaling systems globally requires hardening network ports and setting up responsive gateways.\n\n1. Load Balancing\nDistributing requests evenly prevents single points of overload. Deploy reverse proxies to route queries based on capacity.\n\n2. Caching Strategies\nReduce database hits by caching static configurations in memory. Define strict Time-To-Live (TTL) bounds to avoid stale state.\n\n3. Security Hardening\nAlways encrypt communication tunnels (TLS). Sanitize inputs to prevent injection queries, and enforce rate limits to protect endpoints.`,
         questions: [
           {
             questionText: 'What is the primary risk of using an infinite Cache Time-To-Live (TTL) bound?',
@@ -299,13 +299,11 @@ function runSimulatedRemediation(topicTitle: string, failedSubtopics: string[]) 
   return {
     title: `Remedial Path: ${topicTitle} Reinforcement`,
     description: `Targeted conceptual bridge focusing on: ${subtopicStr}`,
-    content: `### Reinforcement Lesson: Bridging Gaps in ${topicTitle}
+    content: `Reinforcement Lesson: Bridging Gaps in ${topicTitle}
 
-It looks like you encountered some difficulty on the quiz regarding the following areas: **${subtopicStr}**. Let's review these concepts in a targeted way to clear up any confusion!
+It looks like you encountered some difficulty on the quiz regarding the following areas: ${subtopicStr}. Let's review these concepts in a targeted way to clear up any confusion!
 
----
-
-#### 🔍 Deep Dive: Resolving Key Concepts
+Deep Dive: Resolving Key Concepts
 
 1. ${failedSubtopics[0] || 'Core Mechanics'}:
    - Remember that in a production-grade application, we must isolate side-effects. 
@@ -316,13 +314,11 @@ ${failedSubtopics[1] ? `2. ${failedSubtopics[1]}:
    - Standardize setups across environments to eliminate the "works on my machine" class of bugs. Profile memory allocation regularly to detect resource leaks before they impact servers.
 ` : ''}
 
----
+Core Misconceptions
 
-#### 💡 Core Misconceptions
+"Global scope is harmless in dev": No, global scopes leak references, making test mockings difficult and introducing race conditions. Always scope your variables local to the execution context.
+"Caching doesn't need expiration": Stale data triggers silent logical failures. Always establish a clear eviction mechanism (TTL) for cached memory blocks.
 
-* **"Global scope is harmless in dev"**: No, global scopes leak references, making test mockings difficult and introducing race conditions. Always scope your variables local to the execution context.
-* **"Caching doesn't need expiration"**: Stale data triggers silent logical failures. Always establish a clear eviction mechanism (TTL) for cached memory blocks.
-
-*Review this guide carefully, and once ready, mark this node as completed to unlock the next major milestone in your learning path!*`,
+Review this guide carefully, and once ready, mark this node as completed to unlock the next major milestone in your learning path!`,
   };
 }

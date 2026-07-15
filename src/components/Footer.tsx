@@ -16,21 +16,22 @@ export default function Footer() {
 
         {/* Candidate Details (Required by Guidelines) */}
         <div className="text-center md:text-left text-xs text-gray-400 flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
-          <span>Developed with <Heart className="h-3 w-3 text-red-500 inline fill-red-500" /> by <strong>Sagar</strong></span>
+          <span>Developed with <Heart className="h-3 w-3 text-red-500 inline fill-red-500" /> by <strong>Shruti Jaiswal</strong></span>
           <span className="hidden sm:inline text-gray-700">•</span>
           <a
-            href="https://github.com/sagar" // Placeholder for candidate's GitHub
+            href="
+            https://github.com/Shrutijaiswal99" // Placeholder for candidate's GitHub
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1 hover:text-white transition-colors"
           >
             <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-            </svg> github.com/sagar
+            </svg> github.com/Shrutijaiswal99
           </a>
           <span className="hidden sm:inline text-gray-700">•</span>
           <a
-            href="https://linkedin.com/in/sagar" // Placeholder for candidate's LinkedIn
+            href="github.com/Shrutijaiswal99" // Placeholder for candidate's LinkedIn
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1 hover:text-white transition-colors"
@@ -39,7 +40,7 @@ export default function Footer() {
               <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
               <rect x="2" y="9" width="4" height="12" />
               <circle cx="4" cy="4" r="2" />
-            </svg> linkedin.com/in/sagar
+            </svg> www.linkedin.com/in/shrutijaiswal99/
           </a>
         </div>
 
